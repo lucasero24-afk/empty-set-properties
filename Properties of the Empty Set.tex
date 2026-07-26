@@ -1,0 +1,928 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}    % For mathematical symbols and equations
+\usepackage{amssymb}    % For additional mathematical symbols
+\usepackage{amsfonts}    % For the blackboard bold font
+\usepackage{amsthm}      % For theorem, definition environments
+\usepackage{geometry}    % For adjusting page margins
+\usepackage{hyperref}    % For clickable references
+\usepackage{enumitem}    % For custom list formatting
+\usepackage{csquotes}
+\usepackage{mathtools}
+%\usepackage{marvosym}    % For custom font
+%\usepackage{tikz-cd}    % For commutative diagrams
+\usepackage[english]{babel}    % For writing in English
+
+% Geometry settings
+\geometry{a4paper, margin=1in}
+
+% Title Information
+\title{Properties of the empty set}
+\author{Davide R. Pascu \\ Università di Milano-Bicocca}
+\date{\today}  % Automatically insert today's date
+
+% Definition of theorem-like environments
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newcommand{\void}{\varnothing}
+
+\begin{document}
+
+\maketitle  % Generate title
+
+\section*{Introduction}
+The empty set is perhaps the simplest mathematical object. Nevertheless, it appears everywhere throughout mathematics. This article collects some of the many properties that arise from this combination of simplicity and ubiquity.
+
+It may seem like, and in fact is, an exercise in futility to try and make a comprehensive list of all the properties of the empty set. That is, both making the list comprehensive and making the list itself are questionable goals.
+
+What can be gathered from this article, beyond the collection of properties itself, is an observation about the \textit{role} of the empty set in mathematics. The interest lies not in its non-existent content, but in the mathematical reasoning and rigour applied to edge cases of definitions.
+
+Another aspect of interest is the recurring presence of the empty set throughout different areas of mathematics; thus this article can be seen also as an introduction to these definitions and ideas, albeit an informal one.
+
+Most of the properties below arise from one of three mechanisms: (1) \textit{direct consequences of the definition of the empty set}, (2) \textit{statements that hold vacuously because there are no elements to consider}, or (3) \textit{conventions chosen so that general mathematical laws remain valid in degenerate cases.}
+
+The interest of this kind of catalogue lies less in the individual properties but rather in the principles that justify them. The following exchange from Knuth's novella captures some of the enduring curiosity surrounding such quest.
+
+\begin{displayquote}
+\centering
+``B. [...] Someday I think I'll write a book called \emph{Properties of the Empty Set}.
+
+A. You'd never finish.''
+
+\vspace{1em}
+
+\hfill
+\begin{tabular}{r}
+\emph{Surreal Numbers}, p.~11 \\
+Donald E. Knuth
+\end{tabular}
+\end{displayquote}
+
+We have not been able to compile enough material for a book, just for a short article.
+
+Throughout the article, the notation $\void$ will be used for the empty set instead of $\emptyset$. This choice is purely aesthetic and reflects the author's preference for the former symbol.
+
+The properties are grouped by area of mathematics, beginning with set theory and logic, and proceeding through topology, algebra, analysis, measure theory, combinatorics, number theory, and category theory.
+
+
+\section*{Set theory}
+
+\begin{enumerate}
+
+\item \textbf{It exists.}
+
+This is either postulated as the \textbf{Axiom of empty set}, or included as part of the \textbf{Axiom of infinity}, or an immediate consequence of assuming something exists and the \textbf{Axiom schema of specification}:
+\[
+\exists A : (A=A).
+\]
+Because in ZF set theory everything is a set, $A$ is a set. Using specification we obtain
+\[
+\void = \{z \in A : z \neq z\}.
+\]
+
+\item \textbf{It is unique.} 
+
+Suppose there were two empty sets $\void$ and $\void'$, then by \textbf{Axiom of extensionality},
+\[
+x \in \void \text{ if and only if } x \in \void',
+\]
+thus $\void = \void'$.
+
+\item \textbf{It contains no elements.}
+\[
+|\void| = 0.
+\]
+
+\item \textbf{It is a subset of every set.}
+
+Given a set $A$,
+\[
+\void \subseteq A.
+\]
+
+\item \textbf{It has a unique subset.}
+\[
+\void \subseteq \void.
+\]
+
+\item \textbf{It is the identity of the union of sets.}
+
+Given a set $A$,
+\[
+A \cup \void = A.
+\]
+
+\item \textbf{It is the absorbing element of the intersection of sets.}
+
+Given a set $A$,
+\[
+A \cap \void = \void.
+\]
+
+\item \textbf{It is the absorbing element of the Cartesian product.}
+
+Given a set $A$,
+\[
+A \times \void = \void.
+\]
+
+\item \textbf{It is the right identity of the difference of sets.}
+
+Given a set $A$,
+\[
+A \setminus \void = A.
+\]
+
+\item \textbf{It is the left absorbing element of the difference of sets.}
+
+Given a set $A$,
+\[
+\void \setminus A = \void.
+\]
+
+\item \textbf{It is the identity of the symmetric difference of sets.}
+
+Given a set $A$,
+\[
+A  \bigtriangleup \void = A.
+\]
+
+\item \textbf{It is a binary relation between any two sets.}
+
+Given sets $A,B$,
+\[
+\void \subseteq A\times B.
+\]
+
+\item \textbf{It has a unique binary relation on itself.}
+
+In particular this relation is \textbf{transitive, symmetric, antisymmetric, connected, irreflexive, asymmetric, well-founded}. This is an \textbf{equivalence relation}, and a \textbf{total well-order}, making $\void$ a partially ordered set.
+
+\item \textbf{It is the minimum element in the power set poset.}
+
+Given a set $X$, the poset $(\mathcal{P}(X), \subseteq)$ has the empty set as the least element:
+\[
+\forall A \in \mathcal{P}(X), \quad \void \subseteq A.
+\]
+
+
+\item \textbf{There is always a unique function from it.}
+
+Given a set $A$,
+\[
+\exists! f \colon \void \rightarrow A,
+\]
+with $f= \void \in A^\void$, called the \textbf{empty function}.
+
+\item \textbf{The empty function is injective.}
+
+\item \textbf{The empty function is surjective only when the codomain is empty.}
+\[
+f \colon \void \rightarrow \void.
+\]
+
+In particular, it is the only function into $\void$.
+
+\item \textbf{Its image by a function is itself.}
+
+For every function $f \colon A \rightarrow B$:
+\[
+f(\void)=\void.
+\]
+
+\item \textbf{Its preimage by a function is itself.}
+
+For every function $f \colon A \rightarrow B$:
+\[
+f^{-1}(\void)=\void.
+\]
+
+\item \textbf{The empty union is empty.}
+
+The union over the empty index set is empty:
+\[
+\bigcup_{i \in \void} A_i = \void.
+\]
+
+\item \textbf{The empty intersection is the entire universe.}
+
+Given a universe set $X$, the intersection over the empty index set is $X$:
+\[
+\bigcap_{i \in \void} A_i = X.
+\]
+Such an intersection makes sense only in the context of the subsets of $X$.
+
+\item \textbf{The empty Cartesian product is the set containing the empty set.}
+\[
+\bigtimes_{i \in \void} A_i = \{\void\},
+\]
+
+that is, the empty function.
+
+\item \textbf{It is well-ordered.}
+
+Every non-empty subset has a least element with regard to the empty order relation.
+
+\item \textbf{It is transitive.}
+\[
+\forall x \in \void, x \subseteq \void.
+\]
+
+\item \textbf{It is the smallest ordinal and cardinal.}
+
+In particular it is a limit cardinal and ordinal, and its rank in the Von Neumann hierarchy is $0$:
+\[
+V_0 \coloneqq \void.
+\]
+
+\end{enumerate}
+
+\begin{enumerate}[resume]
+\item \textbf{It is a Grothendieck universe.}
+
+Some authors require non-emptiness in the definition by specifying $\void \in U$.
+\end{enumerate}
+
+\section*{Logic}
+
+\begin{enumerate}[resume]
+
+\item \textbf{Given a proposition $P$, all elements of $\void$ satisfy it.}
+\[
+\forall x \in \void : P(x) \text{ is true.}
+\]
+
+\item \textbf{Given a proposition $P$, no element of $\void$ satisfies it.}
+\[
+\nexists x \in \void : P(x) \text{ is true.}
+\]
+\end{enumerate}
+
+These two equivalent statements are the formal version of principle $2$ of the Introduction.
+
+\begin{enumerate}[resume]
+
+\item \textbf{It is computable (decidable).}
+\[
+\chi_{\void}(n)=0, \text{ for every } n \in \mathbb{N}.
+\]
+
+\item \textbf{In general, it is computably enumerable.}
+
+A Turing machine can enumerate $\void$ by never producing any output.
+
+\item \textbf{The empty string is incompressible.}
+\[
+K(\varepsilon) \geq |\varepsilon|=0.
+\]
+This always holds because Kolmogorov complexity is non-negative. Some authors avoid applying the notion of incompressibility to the empty string.
+
+\item \textbf{It is parameter-free definable.}
+
+In any first-order structure $\mathcal{M}$, the empty set is definable by the formula
+\[
+x\neq x.
+\]
+
+\end{enumerate}
+
+\section*{Topology}
+
+\begin{enumerate}[resume]
+
+\item \textbf{It has a unique topology. In particular this is the only topology with 1 open.}
+\[
+\tau = \{\void\},
+\]
+which is both discrete and trivial.
+
+\item \textbf{It is closed and open in every topology.}
+
+In particular its interior, closure, boundary, derived set and set of isolated points are empty:
+\[
+\void^\circ,\overline{\void}, \partial  \void,\void', \operatorname{Iso}(\void)=\void.
+\]
+
+\item \textbf{Every function from it is continuous.}
+
+\item \textbf{It is compact.}
+
+It suffices to take the empty subcover
+\[
+U = \void.
+\]
+
+\item \textbf{It is of first category (meagre).}
+\[
+\void=\bigcup_{n=1}^{\infty}\void.
+\]
+$\void$ is nowhere dense since $\operatorname{int}(\overline{\void})=\void$.
+
+\item \textbf{Its weight is 0.}
+\[
+w(\void)=\min \{ |\mathcal{B}| : \mathcal{B} \text{ basis of } \void \}=0.
+\]
+
+\item \textbf{Its spread is 0.}
+\[
+s(\void)=\sup \{ |A| : A \subseteq \void, A \text{ discrete}\}=0.
+\]
+
+\item \textbf{Its Lindelöf degree is 0.}
+\[
+L(\void)=\min \{ \kappa : \text{every open cover has a subcover of size} \leq \kappa \}=0.
+\]
+
+\end{enumerate}
+
+For the following 13 properties some authors choose to include non-emptiness in the definition.
+
+\begin{enumerate}[resume]
+\item \textbf{It is connected.}
+
+There do not exist non-empty open $U_1, U_2 \subseteq \void$ such that
+\[
+\void = U_1 \sqcup U_2.
+\]
+
+\item \textbf{It is path-connected.}
+
+For every $x_1, x_2 \in \void$ there exists a continuous path between them contained in $\void$.
+
+\item \textbf{It is irreducible.}
+
+For all closed proper subsets $F_1, F_2 \subset \void$
+\[
+\void \neq F_1 \cup F_2.
+\]
+
+\item \textbf{It is perfect.}
+
+It is closed and has no isolated points.
+
+\item \textbf{It is totally disconnected.}
+
+The only connected subset of $\void$ is $\void$ itself, and there are no distinct points that could belong to the same connected component. Hence all connected components have at most one element.
+
+\item \textbf{It is totally path disconnected.}
+
+There are no distinct points that can be joined by a path.
+
+\item \textbf{It is totally separated.}
+
+For every pair of distinct points $x,y\in\void$ there exist disjoint open sets separating them.
+
+\item \textbf{It is separable.}
+
+The empty set is a countable dense subset of itself:
+\[
+\overline{\void}=\void .
+\]
+
+\item \textbf{It is developable.}
+
+$\void$ contains only one open cover which contains every point and is disjoint from every closed.
+
+\item \textbf{It satisfies the countable chain condition (ccc).}
+
+$\void$ has no non-empty open subsets, hence there is no uncountable family of pairwise disjoint non-empty open subsets.
+
+\item \textbf{It satisfies all separation axioms.}
+
+It satisfies all $\mathbf{T}_i$ axioms, since they are universally quantified over points or closed sets, of which there are none. In particular, it is \textbf{Kolmogorov, Fréchet, Hausdorff, Urysohn, Tychonoff, Completely Hausdorff, Regular Hausdorff, Completely regular Hausdorff, Normal Hausdorff, Completely normal Hausdorff, Perfectly normal Hausdorff}. All these hold locally.
+
+\item \textbf{It is a metric space.}
+
+We can take the empty distance
+\[
+d \colon \void \times \void \rightarrow [0, +\infty).
+\]
+
+\item \textbf{It is convex.}
+
+Let $V$ be a vector space, and $\void \subseteq V$. For every $x_1, x_2 \in \void$ the line
+\[
+tx_1+(1-t)x_2, \quad t \in [0,1]
+\]
+is contained in $\void$.
+
+\end{enumerate}
+
+The following 6 properties are a convention.
+
+\begin{enumerate}[resume]
+
+\item \textbf{Its diameter is 0.}
+\[
+\sup_{x,y \in \void} d(x,y)=0.
+\]
+It could also be defined as $-\infty$, we chose $0$ as it is the minimum of the set $[0, +\infty)$.
+
+\item \textbf{Its distance from any point is infinite.}
+
+Given a metric space $(X,d)$ and $x \in X$,
+\[
+d(x,\void)=\inf \{d(x,y) \colon y \in \void \}=+\infty.
+\]
+Some authors leave it undefined.
+
+\item \textbf{Its Lebesgue covering dimension is $\mathbf{-}$1.}
+
+Its unique open cover has itself as a refinement, whose order is $0$. Thus
+\[
+\operatorname{dim}(\void)=-1.
+\]
+
+\item \textbf{Its Hausdorff dimension is 0.}
+
+We have
+\[
+\mathcal{H}^s(\void)=0,
+\]
+because it is covered by itself. And so
+\[
+\operatorname{dim}(\void)=\inf[0,\infty)=0,
+\]
+under the convention restricting Hausdorff dimension to non-negative values. Different authors choose to define it as $-\infty$.
+
+\item \textbf{Its small and large inductive dimensions are $\mathbf{-}$1.}
+\[
+\operatorname{ind}(\void)=\operatorname{Ind}(\void)=-1.
+\]
+
+\item \textbf{It is the $-$1-dimensional simplex.}
+
+\end{enumerate}
+
+\section*{Algebra}
+
+For the following 5 properties the base set might be required to be non-empty by some authors.
+\begin{enumerate}[resume]
+
+\item \textbf{It is an abelian semigroup.}
+
+\item \textbf{It is an abelian quasigroup.}
+
+\item \textbf{Thus, it is an abelian magma.}
+
+\item \textbf{It is an abelian quandle.}
+
+\item \textbf{Thus, it is an abelian rack.}
+
+\item \textbf{Its free monoid is trivial.}
+
+\item \textbf{The free module on the empty set is trivial.}
+
+\item \textbf{It is the support of the zero polynomial.}
+\[
+\operatorname{supp}(0)= \void.
+\]
+
+\item \textbf{It is a scheme.}
+\[
+\operatorname{Spec}(\{0\})= \void.
+\]
+
+\item \textbf{In particular, it is a variety.}
+\[
+\void=V((1)).
+\]
+Some authors do not accept this definition.
+
+\item \textbf{The empty set of vectors is linearly independent.}
+
+\item \textbf{The span of an empty set of vectors is \{0\}.}
+\[
+\operatorname{span}\void= \{0\}.
+\]
+
+\item \textbf{The group generated by the empty set is trivial.}
+
+Given a group $G$ with identity $e$:
+\[
+\langle \void \rangle = \{ e \}.
+\]
+
+\item \textbf{The ideal generated by the empty set is trivial.}
+
+Given a ring $R$:
+\[
+() = \{ 0 \}.
+\]
+
+\item \textbf{It is the unique basis of the trivial vector space.}
+
+\item \textbf{It is a matrix.}
+
+Let $k$ be a field. The empty matrix is the unique $0 \times 0$ matrix with no entries:
+\[
+[] \colon \void \times \void \rightarrow k
+\]
+
+It is the unique linear map from $\{ 0 \}$ to itself:
+\[
+[]=\operatorname{id}_{k^0}.
+\]
+
+In particular, by convention:
+\[
+\det([])=1, \quad \operatorname{tr}([])=0.
+\]
+
+
+\end{enumerate}
+
+The following 3 properties are a matter of convention.
+
+\begin{enumerate}[resume]
+
+\item \textbf{Its homology is trivial.}
+\[
+H_n(\void)=\{0\}, \quad n \geq 0.
+\]
+
+\item \textbf{Its reduced $-$1-dimensional homology is $\mathbb{Z}$.}
+\[
+\tilde{H}_{-1}(\void) = \mathbb{Z}.
+\]
+
+\item \textbf{Its cohomology is trivial.}
+\[
+H^n(\void)=\{0\}, \quad n \geq 0.
+\]
+
+\item \textbf{Its dimension as an affine and projective space is $-\infty$.}
+\[
+\operatorname{dim}(\void)= -\infty.
+\]
+This choice is made to keep consistent the following property:
+\[
+\operatorname{dim}(A \times B)=\operatorname{dim}A + \operatorname{dim} B.
+\]
+Some authors definite it to be $-1$.
+
+\end{enumerate}
+
+The following 5 properties, in particular, are an application of principle 3 of convention.
+
+\begin{enumerate}[resume]
+
+\item \textbf{The empty sum is zero.}
+
+The sum over the empty index set is the identity of a group or ring:
+\[
+\sum_{i \in \void} x_i = 0.
+\]
+
+\item \textbf{The empty product is one.}
+
+The product over the empty index set is the multiplicative identity of a monoid or ring:
+\[
+\prod_{i \in \void} x_i = 1.
+\]
+
+\item \textbf{The empty wedge product is one.}
+
+In the exterior algebra $\bigwedge M$ of an $R$-module $M$, the wedge product over the empty index set is the unit of the base ring:
+\[
+\bigwedge_{i \in \void} m_i = 1 \in R.
+\]
+
+\item \textbf{The empty tensor product of modules is the base ring $R$.}
+
+The tensor product over the empty index set of modules over a commutative ring $R$ yields the base ring:
+\[
+\bigotimes_{i \in \void} M_i = R.
+\]
+
+\item \textbf{The empty direct sum is the zero ring.}
+
+The direct sum over the empty index set of rings is the zero ring:
+\[
+\bigoplus_{i \in \void} R_i = \{0\}.
+\]
+
+\end{enumerate}
+
+\section*{Analysis}
+
+\begin{enumerate}[resume]
+
+\item \textbf{On the extended real line, its supremum is $-\infty$ and its infimum is $+\infty$.}
+\[
+\sup(\void) = -\infty, \quad \inf(\void) = +\infty.
+\]
+
+These are chosen to keep consistent the following properties:
+\[
+\sup(A\cup B)=\max(\sup A,\sup B), \quad \inf(A\cup B)=\min(\inf A,\inf B).
+\]
+
+\item \textbf{The integral of any function over it is 0.}
+\[
+\int_\void f =0.
+\]
+This hold for every definition of integral.
+
+\end{enumerate}
+
+The following 6 properties might not be accepted by some authors.
+
+\begin{enumerate}[resume]
+
+\item \textbf{The empty function into $\mathbb{R}$ is smooth.}
+
+\item \textbf{The empty function into $\mathbb{R}$ is Lipschitz.}
+
+\item \textbf{The empty function into $\mathbb{R}$ is uniformly continuous.}
+
+\item \textbf{The empty function into $\mathbb{R}$ is bounded.}
+
+\item \textbf{The empty function into $\mathbb{R}$ is analytic.}
+
+\item \textbf{The empty function into $\mathbb{C}$ is holomorphic.}
+\end{enumerate}
+
+The following 4 properties might be required to have a non-empty space by some authors.
+\begin{enumerate}[resume]
+\item \textbf{It is a complete metric space.}
+
+Since there are no Cauchy sequence in $\void$ they all have a limit.
+
+\item \textbf{It is a smooth n-manifold.}
+
+$\void$ is homeomorphic to $\void \subseteq \mathbb{R}^n$. In particular
+\[
+\operatorname{dim}(\void)=n.
+\]
+Because the dimension is multivalued, some authors decide to leave it undefined or making a fixed choice, usually $0$.
+
+\item \textbf{It is its own tangent bundle.}
+\[
+T\void = \void.
+\]
+
+\item \textbf{Its Lebesgue space is \{0\}.}
+\[
+L^p(\void)=\{0\},
+\]
+since the integral of the empty function is 0.
+
+\end{enumerate}
+
+\section*{Measure Theory}
+
+\begin{enumerate}[resume]
+
+\item \textbf{It is a measure space.}
+
+The triple $\left( \void, \mathcal{P}(\void), \mu \right)$, with
+\[
+\begin{aligned}
+\mu \colon \mathcal{P}(\void) &\rightarrow [0, +\infty],\\
+\void &\mapsto 0
+\end{aligned}
+\]
+is a measure space. In particular, it is $\sigma$-finite.
+
+\item \textbf{It is measurable.}
+
+\item \textbf{It has zero measure.}
+\[
+\mu (\void) = 0.
+\]
+
+\item \textbf{The empty function is measurable.}
+
+\item \textbf{It is independent from every event.}
+
+Given a probability space $\Omega$ with probability function $\mathbb{P}$, and event $A$,
+\[
+\mathbb{P}(A \cap \void)=\mathbb{P}(A)\mathbb{P}(\void)=0.
+\]
+
+\end{enumerate}
+
+\section*{Combinatorics}
+
+\begin{enumerate}[resume]
+
+\item \textbf{It has a unique partition.}
+\[
+P=\void.
+\]
+
+\item \textbf{It has a unique permutation.}
+\[
+\operatorname{Sym}(\void)=\{\operatorname{id}_\void\}.
+\]
+From the cardinalities it follows that $0!=1$.
+
+\end{enumerate}
+
+For the following 13 properties non-emptiness might be required by some authors.
+
+\begin{enumerate}[resume]
+\item \textbf{It is a matroid.}
+
+In particular, it is \textbf{free} and \textbf{uniform}.
+
+\item \textbf{It is an ideal.}
+
+\item \textbf{It is a graph.}
+
+In particular, every neighbourhood is empty.
+
+\item \textbf{It is connected.}
+
+\item \textbf{It is vertex-transitive.}
+
+Its automorphism group is
+\[
+\operatorname{Aut}(\void)=\{\operatorname{id}_{\void}\}.
+\]
+
+\item \textbf{It is edge-transitive.}
+
+\item \textbf{It is regular.}
+
+\item \textbf{It is biregular.}
+
+Every vertex has the same degree.
+
+\item \textbf{It is distance-transitive.}
+
+For every two ordered pairs of vertices at the same distance there exists
+an automorphism mapping one pair to the other.
+
+\item \textbf{It is arc-transitive.}
+
+\item \textbf{It is $t$-transitive for every $t\geq 2$.}
+
+\item \textbf{It admits a unique colouring.}
+
+In particular, it is \textbf{$\mathbf{k}$-colourable} for every $k \geq 0$, since the only colouring is the empty function
+\[
+c:\void \to \{1,\dots,k\}.
+\]
+
+and its chromatic number is
+\[
+\chi(\void)=0.
+\]
+
+\item \textbf{Its Euler characteristic is 0.}
+\[
+\chi(\void)=\sum_{n\geq 0}(-1)^n c_n=0.
+\]
+Since the number of $n$-dimensional cells $c_n$ is $0$ for all $n \geq 0$.
+
+\end{enumerate}
+
+\section*{Number Theory}
+
+\begin{enumerate}[resume]
+
+\item \textbf{The lcm of an empty set of integers is 1.}
+
+\item \textbf{The gcd of an empty set of integers is 0.}
+\end{enumerate}
+
+These two are a convention, as in adding 1 to an $\operatorname{lcm}$ or 0 to a $\operatorname{gcd}$ should not change the result, in the same way as adding no integers.
+
+\begin{enumerate}[resume]
+
+\item \textbf{Its natural density is 0.}
+\[
+\lim_{n\to+\infty} \frac{|\void\cap\{1,\dots,n\}|}{n}=0.
+\]
+
+\end{enumerate}
+
+\section*{Category Theory}
+
+\begin{enumerate}[resume]
+
+\item \textbf{It is a category.}
+
+That is, the category with no objects and no morphisms.
+
+\item \textbf{It is self-dual.}
+
+\item \textbf{It is discrete.}
+
+\item \textbf{It is bicomplete.}
+
+It is \textbf{complete} and \textbf{cocomplete.}
+
+\item \textbf{It has 0 categorical Euler characteristic.}
+\[
+\chi(\void)=0.
+\]
+
+\item \textbf{There is a unique sheaf on it.}
+\[
+\mathcal{F} \colon \void^{\operatorname{op}} \rightarrow \mathbf{Set}.
+\]
+
+\item \textbf{There is a unique functor from the empty category into any category.}
+
+\item \textbf{It is the unique initial object in the following categories.}
+\begin{itemize}
+\item $\mathbf{Set}$, whose objects are \textit{sets}, and morphisms are \textit{functions between sets}.
+\item $\mathbf{Pos}$, whose objects are \textit{partially ordered sets (posets)}, and morphisms are \textit{order-preserving maps}.
+\item $\mathbf{Top}$, whose objects are \textit{topological spaces}, and morphisms are \textit{continuous maps}.
+\item $\mathbf{Mag}$, whose objects are \textit{magmas}, and morphisms are \textit{magma homomorphisms}.
+\item $\mathbf{Rack}$, whose objects are \textit{racks}, and morphisms are \textit{rack homomorphisms}.
+\item $\mathbf{Sch}$, whose objects are \textit{schemes}, and morphisms are \textit{morphisms of schemes}.
+\item $\mathbf{Man}$, whose objects are \textit{manifolds}, and morphisms are \textit{smooth maps}.
+\item $\mathbf{Meas}$, whose objects are \textit{measure spaces}, and morphisms are \textit{measurable maps}.
+\item $\mathbf{Matr}$, whose objects are \textit{matroids}, and morphisms are \textit{matroid morphisms}.
+\item $\mathbf{Graph}$, whose objects are \textit{graphs}, and morphisms are \textit{graph homomorphisms}.
+\item $\mathbf{Cat}$, whose objects are \textit{small categories}, and morphisms are \textit{functors}.
+\end{itemize}
+
+If non-emptiness is required then the categories fail to have an initial object.
+
+\item \textbf{It has an unique automorphism.}
+\[
+\operatorname{Aut}(\void)=\{\operatorname{id}_\void\}.
+\]
+
+\item \textbf{The limit of the empty diagram is a terminal object.}
+
+\item \textbf{The colimit of the empty diagram is an initial object.}
+
+\item \textbf{It is an $\infty$-category.}
+
+\end{enumerate}
+
+\textit{The next article will undertake the equally ambitious task of listing the properties of identity.}
+
+\begin{thebibliography}{9}
+
+\bibitem{Jech}
+T. Jech,
+\emph{Set Theory},
+Springer Monographs in Mathematics,
+Springer, 2003.
+
+\bibitem{Munkres}
+J. R. Munkres,
+\emph{Topology},
+2nd edition,
+Prentice Hall, 2000.
+
+\bibitem{Hatcher}
+A. Hatcher,
+\emph{Algebraic Topology},
+Cambridge University Press, 2002.
+Available online at:
+\url{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}
+
+\bibitem{Lang}
+S. Lang,
+\emph{Algebra},
+3rd edition,
+Graduate Texts in Mathematics 211,
+Springer, 2002.
+
+\bibitem{Leinster}
+T. Leinster,
+\emph{Basic Category Theory},
+Cambridge Studies in Advanced Mathematics 143,
+Cambridge University Press, 2014.
+Available online at:
+\url{https://www.cambridge.org/core/books/basic-category-theory/}
+
+\bibitem{Hartshorne}
+R. Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics 52,
+Springer, 1977.
+
+\bibitem{Rudin}
+W. Rudin,
+\emph{Real and Complex Analysis},
+3rd edition,
+McGraw--Hill, 1987.
+
+\bibitem{Federer}
+H. Federer,
+\emph{Geometric Measure Theory},
+Springer Classics in Mathematics,
+Springer, 1996.
+
+\bibitem{Knuth}
+D. E. Knuth,
+\emph{Surreal Numbers: How Two Ex-Students Turned on to Pure Mathematics and Found Total Happiness},
+Addison-Wesley, 1974.
+
+\end{thebibliography}
+
+\end{document}
