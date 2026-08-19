@@ -107,7 +107,7 @@ Given a set $A$,
 
 \item \textbf{It has a unique subset.}
 \[
-\void \subseteq \void.
+\void \subseteq \void, \quad \mathcal{P}(\void)=\{\void\}.
 \]
 
 \item \textbf{It is the identity of the union of sets.}
@@ -188,6 +188,23 @@ f \colon \void \rightarrow \void.
 
 In particular, it is the only function into $\void$.
 
+\item \textbf{The empty function into the empty set is idempotent and its own inverse.}
+\[
+f \circ f = f = \operatorname{id}_\void.
+\]
+
+
+\item \textbf{The graph of the empty function is empty.}
+
+\[
+\Gamma_f =\{(x,f(x)):x\in\void\} = \void.
+\]
+
+\item \textbf{There is a unique n-ary operation on it.}
+\[
+\exists! f \colon \void^n \rightarrow \void.
+\]
+
 \item \textbf{Its image by a function is itself.}
 
 For every function $f \colon A \rightarrow B$:
@@ -240,6 +257,9 @@ In particular it is a limit cardinal and ordinal, and its rank in the Von Neuman
 V_0 \coloneqq \void.
 \]
 
+\item \textbf{It is a thin subset of every regular cardinal.}
+
+For a given regular cardinal $\kappa$, $\void$ is disjoint from every club set in $\kappa$.
 \end{enumerate}
 
 \begin{enumerate}[resume]
@@ -266,6 +286,25 @@ Some authors require non-emptiness in the definition by specifying $\void \in U$
 These two equivalent statements are the formal version of principle $2$ of the Introduction.
 
 \begin{enumerate}[resume]
+\item \textbf{The conjunction of zero propositions is true.}
+\[
+\bigwedge_{i \in \void} P_i = \top.
+\]
+This is a convention to extend the following property:
+\[
+P \wedge \top = P.
+\]
+
+\item \textbf{The disjunction of zero propositions is false.}
+\[
+\bigvee_{i \in \void} P_i = \bot.
+\]
+This is a convention to extend the following property:
+\[
+P \vee \bot = P.
+\]
+
+\item \textbf{The empty proposition set is satisfiable.}
 
 \item \textbf{It is computable (decidable).}
 \[
@@ -275,6 +314,16 @@ These two equivalent statements are the formal version of principle $2$ of the I
 \item \textbf{In general, it is computably enumerable.}
 
 A Turing machine can enumerate $\void$ by never producing any output.
+
+\item \textbf{The empty function is computable.}
+
+\item \textbf{The empty function is recursive.}
+
+\item \textbf{It is a signature (language).}
+\[
+\mathcal{L}_\void = (\mathcal{F}, \mathcal{R}, \operatorname{ar}).
+\]
+In particular, it contains no function symbols ($\mathcal{F} = \void$) and no predicate symbols ($\mathcal{R} = \void$), thus $\operatorname{ar}$ is the empty function.
 
 \item \textbf{The empty string is incompressible.}
 \[
@@ -305,10 +354,14 @@ which is both discrete and trivial.
 
 In particular its interior, closure, boundary, derived set and set of isolated points are empty:
 \[
-\void^\circ,\overline{\void}, \partial  \void,\void', \operatorname{Iso}(\void)=\void.
+\void^\circ=\overline{\void}=\partial  \void=\void'=\operatorname{Iso}(\void)=\void.
 \]
 
-\item \textbf{Every function from it is continuous.}
+\item \textbf{The empty function is continuous.}
+
+\item \textbf{The empty function is open.}
+
+\item \textbf{The empty function is closed.}
 
 \item \textbf{It is compact.}
 
@@ -316,6 +369,14 @@ It suffices to take the empty subcover
 \[
 U = \void.
 \]
+
+\item \textbf{The empty function is proper.}
+
+Let $X$ be a topological space and $K$ a compact in it, then
+\[
+f^{-1}(K)=\void,
+\]
+which is compact.
 
 \item \textbf{It is of first category (meagre).}
 \[
@@ -494,6 +555,10 @@ For the following 5 properties the base set might be required to be non-empty by
 \]
 Some authors do not accept this definition.
 
+\item \textbf{It is thin in the Serre sense.}
+
+It is sufficient to take the empty union of varieties.
+
 \item \textbf{The empty set of vectors is linearly independent.}
 
 \item \textbf{The span of an empty set of vectors is \{0\}.}
@@ -519,21 +584,45 @@ Given a ring $R$:
 
 \item \textbf{It is a matrix.}
 
-Let $k$ be a field. The empty matrix is the unique $0 \times 0$ matrix with no entries:
+Let $k$ be a field. The \textbf{empty matrix} is the unique $0 \times 0$ matrix with no entries:
 \[
 [] \colon \void \times \void \rightarrow k
 \]
 
-It is the unique linear map from $\{ 0 \}$ to itself:
+\item \textbf{It is the unique linear map from \{0\} to itself.}
+
+In particular is the identity and zero matrix:
 \[
-[]=\operatorname{id}_{k^0}.
+[]= I_{0 \times 0} = 0_{0 \times 0}.
 \]
 
-In particular, by convention:
+And, by convention:
 \[
 \det([])=1, \quad \operatorname{tr}([])=0.
 \]
 
+\item \textbf{The empty matrix is diagonal.}
+
+In particular it is lower- and upper-triangular, symmetric and anti-symmetric.
+
+\item \textbf{The empty matrix is Hermitian.}
+\[
+[]^*=[].
+\]
+
+\item \textbf{The empty matrix is skew-adjoint.}
+\[
+[]^*=-[].
+\]
+
+\item \textbf{The empty matrix is unitary.}
+\[
+[][]^*=I_{0 \times 0}.
+\]
+
+\item \textbf{The empty matrix is positive and negative definite.}
+
+\item \textbf{The empty matrix has 1 as characteristic polynomial.}
 
 \end{enumerate}
 
@@ -631,7 +720,7 @@ This hold for every definition of integral.
 
 \end{enumerate}
 
-The following 6 properties might not be accepted by some authors.
+The following 11 properties might not be accepted by some authors.
 
 \begin{enumerate}[resume]
 
@@ -645,7 +734,18 @@ The following 6 properties might not be accepted by some authors.
 
 \item \textbf{The empty function into $\mathbb{R}$ is analytic.}
 
+\item \textbf{The empty function into $\mathbb{R}$ is convex.}
+
+\item \textbf{The empty function into $\mathbb{R}$ is concave.}
+
+\item \textbf{The empty function into $\mathbb{R}$ is linear.}
+
+\item \textbf{The empty function into $\mathbb{R}$ is a contraction for every contraction constant.}
+
+\item \textbf{The empty function into $\mathbb{R}$ is an isometry.}
+
 \item \textbf{The empty function into $\mathbb{C}$ is holomorphic.}
+
 \end{enumerate}
 
 The following 4 properties might be required to have a non-empty space by some authors.
@@ -672,7 +772,21 @@ T\void = \void.
 L^p(\void)=\{0\},
 \]
 since the integral of the empty function is 0.
+\end{enumerate}
 
+The following 2 properties might not be accepted by some authors.
+
+\begin{enumerate}[resume]
+
+\item \textbf{The empty function is an immersion.}
+\[
+\forall x \in \void, \quad Df_x:T_x\void\to T_{f(x)}Y \text{ is injective.}
+\]
+
+\item \textbf{The empty function is a submersion.}
+\[
+\forall x \in \void, \quad Df_x:T_x\void\to T_{f(x)}Y \text{ is surjective.}
+\]
 \end{enumerate}
 
 \section*{Measure Theory}
@@ -797,12 +911,66 @@ These two are a convention, as in adding 1 to an $\operatorname{lcm}$ or 0 to a 
 
 \begin{enumerate}[resume]
 
+\item \textbf{It is the set of prime divisors of 1.}
+
 \item \textbf{Its natural density is 0.}
 \[
 \lim_{n\to+\infty} \frac{|\void\cap\{1,\dots,n\}|}{n}=0.
 \]
 
+\item \textbf{It is a Sidon set.}
+
+Some authors require that the set have at least 2 elements.
+
 \end{enumerate}
+
+For the following 4 properties some authors require non-emptiness.
+
+\begin{enumerate}[resume]
+
+\item \textbf{It is a $\mathbf{B_h}$ set.}
+
+\item \textbf{It is a sumset.}
+\[
+A=\void, \quad A+A=\void.
+\]
+
+\item \textbf{It is sum-free.}
+\[
+A=\void, \quad (A+A) \cap A= \void.
+\]
+
+\item \textbf{It is a product set.}
+\[
+A=\void, \quad AA=\void.
+\]
+\end{enumerate}
+
+The following 3 properties hold only if the requirement for the function to be arithmetic is dropped.
+
+\begin{enumerate}[resume]
+
+\item \textbf{The empty function is completely multiplicative.}
+\[
+\forall n,m \in \void, \quad f(nm)=f(n)f(m),
+\]
+where the multiplication is the empty binary operation.
+
+\item \textbf{The empty function is additive.}
+\[
+\forall n,m \in \void, \quad f(n+m)=f(n)+f(m),
+\]
+where the addition is the empty binary operation.
+
+\item \textbf{The empty function is completely additive.}
+\[
+\forall n,m \in \void, \quad f(nm)=f(n)+f(m),
+\]
+where addition and multiplication are as above.
+
+\end{enumerate}
+
+The above three statement are actually the same.
 
 \section*{Category Theory}
 
